@@ -10,14 +10,18 @@ from PIL import Image
 from fpdf import FPDF
 import requests
 import streamlit.components.v1 as components
+import hmac
 
 VERIFY_SERVER = "https://pet-longevity-verify.onrender.com"  # 배포 후 실제 주소로 교체
 
 device_id = st.query_params.get("device_id", "unknown")
 
-ADMIN_KEY = "bslee"  # 원하는 비밀 값으로 바꾸세요
-
-is_admin = st.query_params.get("admin") == ADMIN_KEY
+def check_admin(pw: str) -> bool:
+    expected = st.secrets.get("ADMIN_PASSWORD", "")
+    # secrets에 값이 없거나 입력이 비어 있으면 항상 False
+    if not expected or not pw:
+        return False
+    return hmac.compare_digest(pw.encode(), expected.encode())
 
 def get_balance(device_id: str) -> int:
     try:
@@ -245,7 +249,7 @@ with st.sidebar:
     st.title("MisaTech AI")
     selected_breed = st.selectbox("대상 견종", ["리트리버", "말티즈", "푸들", "포메라니안", "킹 찰스 스패니얼", "저먼 쉐퍼드"])
     admin_pass = st.text_input("관리자 비번", type="password")
-    is_admin = (admin_pass == "2004")
+    is_admin = check_admin(admin_pass)
 
 # 메인 상단 중앙 이미지 배치 로직 (버전 호환성 확보)
 img_col1, img_col2, img_col3 = st.columns([1, 2, 1])
