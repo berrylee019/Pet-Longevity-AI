@@ -53,6 +53,26 @@ import gspread
 # [필수] 1순위: 페이지 설정을 가장 먼저 실행해야 에러가 나지 않습니다.
 st.set_page_config(page_title="Pet Longevity AI", layout="wide")
 
+# --- 상단 본문 제목 스타일 ---
+# 앱인토스 심사 반려: 320~430px 폭에서 제목 'AI 수의사 노화 건강 리포트'의 '트'가 다음 줄로 넘어감.
+# 화면 폭에 맞춰 글자 크기를 줄이고(clamp) 줄바꿈을 막아, 모든 폭에서 한 줄로 보이게 합니다.
+APP_TITLE = "🐶 AI 수의사 노화 건강 리포트"
+APP_TITLE_STYLE = """
+<style>
+.pet-app-title {
+    font-size: clamp(15px, 5.6vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: visible;
+    margin: 0.1rem 0 0.9rem;
+    color: #0f2e1d;
+}
+</style>
+"""
+st.markdown(APP_TITLE_STYLE, unsafe_allow_html=True)
+
 # --- 1. 시스템 초기화 및 모델 캐싱 ---
 def init_system():
     for path in ["dataset/multi_view", "reports", "database_images"]:
@@ -329,7 +349,8 @@ st.markdown("<br>", unsafe_allow_html=True)
 tabs = st.tabs(["🔍 정밀 분석 및 PDF", "📊 데이터 센터"])
 
 with tabs[0]:
-    st.header("🐶 AI 수의사 노화 건강 리포트")
+    # st.header는 기본 h2(약 2.1rem)라 좁은 화면에서 두 줄로 넘어가므로, 한 줄 전용 제목으로 그립니다.
+    st.markdown(f'<h2 class="pet-app-title">{APP_TITLE}</h2>', unsafe_allow_html=True)
     c1, c2 = st.columns(2)
     with c1: side_f = st.file_uploader("옆모습 업로드", type=['jpg', 'png'], key="side")
     with c2: top_f = st.file_uploader("윗모습 업로드", type=['jpg', 'png'], key="top")
