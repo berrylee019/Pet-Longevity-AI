@@ -12,7 +12,8 @@ import requests
 import streamlit.components.v1 as components
 import hmac
 
-VERIFY_SERVER = "https://pet-longevity-verify.onrender.com"  # 배포 후 실제 주소로 교체
+# 크레딧·리워드 검증 서버 (2026-12-14 새로 배포한 Render 서버. 옛 서버는 Upstash DB 소실로 503)
+VERIFY_SERVER = "https://pet-longevity-verify-server.onrender.com"
 
 device_id = st.query_params.get("device_id", "unknown")
 
@@ -59,6 +60,7 @@ st.set_page_config(page_title="Pet Longevity AI", layout="wide")
 APP_TITLE = "🐶 AI 수의사 노화 건강 리포트"
 APP_TITLE_STYLE = """
 <style>
+/* build: 2026-12-15 · 제목 한 줄 + 크레딧 서버 교체 */
 /* Streamlit 기본 h2 규칙(.stMarkdown h2 등)보다 우선하도록 지정자를 올리고 !important를 붙입니다. */
 [data-testid="stMarkdownContainer"] h2.pet-app-title,
 [data-testid="stMarkdown"] h2.pet-app-title,
