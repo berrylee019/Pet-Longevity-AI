@@ -59,14 +59,21 @@ st.set_page_config(page_title="Pet Longevity AI", layout="wide")
 APP_TITLE = "🐶 AI 수의사 노화 건강 리포트"
 APP_TITLE_STYLE = """
 <style>
-.pet-app-title {
-    font-size: clamp(15px, 5.6vw, 26px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.35;
-    white-space: nowrap;
-    overflow: visible;
-    margin: 0.1rem 0 0.9rem;
+/* Streamlit 기본 h2 규칙(.stMarkdown h2 등)보다 우선하도록 지정자를 올리고 !important를 붙입니다. */
+[data-testid="stMarkdownContainer"] h2.pet-app-title,
+[data-testid="stMarkdown"] h2.pet-app-title,
+.stMarkdown h2.pet-app-title,
+h2.pet-app-title {
+    font-size: clamp(15px, 5.6vw, 26px) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    overflow: visible !important;
+    margin: 0.1rem 0 0.9rem !important;
+    padding: 0 !important;
     color: #0f2e1d;
 }
 </style>
